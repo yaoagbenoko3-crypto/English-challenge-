@@ -1,0 +1,1 @@
+export async function onRequestGet({request,env}){const cls=new URL(request.url).searchParams.get("className")||"";const {results}=await env.DB.prepare("SELECT first_name AS firstName,last_name AS lastName,score,total FROM results WHERE class_name=? ORDER BY score DESC,created_at ASC LIMIT 100").bind(cls).all();return Response.json({leaders:results})}
