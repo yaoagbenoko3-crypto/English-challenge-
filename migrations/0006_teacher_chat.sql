@@ -1,0 +1,1 @@
+CREATE TABLE IF NOT EXISTS teacher_chat_messages (id TEXT PRIMARY KEY,recipient_id TEXT,group_id TEXT,room TEXT NOT NULL,body TEXT NOT NULL,created_at INTEGER NOT NULL,deleted_at INTEGER); CREATE INDEX IF NOT EXISTS idx_teacher_chat_room ON teacher_chat_messages(room,group_id,created_at);
