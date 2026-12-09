@@ -1,11 +1,139 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#10264d"><title>English Challenge | Accueil</title><link rel="stylesheet" href="/style.css"><style>
-.portal-wrap{max-width:980px;margin:32px auto;padding:0 16px}.portal-intro{text-align:center;padding:28px 18px}.portal-intro h1{font-size:clamp(30px,5vw,48px);line-height:1.12}.portal-intro em{color:#2563eb}.portal-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:20px}.portal-card{background:white;border:1px solid #dce5f1;border-radius:18px;padding:24px;box-shadow:0 10px 30px #10264d0c}.portal-card h2{margin-top:0}.portal-card label{display:block;font-weight:600;margin:12px 0}.portal-card input{display:block;width:100%;padding:13px;border:1px solid #cbd5e1;border-radius:10px;margin-top:6px;box-sizing:border-box}.portal-actions{display:grid;gap:10px}.portal-note{font-size:13px;color:#64748b;line-height:1.5}.portal-teacher{max-width:480px;margin:20px auto 0}.portal-card button{width:100%}.portal-logo{font-weight:800;letter-spacing:1px;color:#17345f}
-</style></head><body><div class="hero-bg"></div><header><a class="brand" href="/"><span class="brand-mark">E</span><span>ENGLISH <b>CHALLENGE</b><small>LEARNING IS AN ADVENTURE</small></span></a><span class="portal-logo">CLASSE DE 5ÈME</span></header>
-<main class="portal-wrap"><section class="panel portal-intro"><span class="eyebrow">BIENVENUE SUR VOTRE PLATEFORME</span><h1>Apprendre, communiquer<br><em>et relever des défis !</em></h1><p class="lead">Un espace commun pour les élèves et le professeur de la classe de 5ème.</p><p class="meta">Avec M. Y. Ebenezer AGBENOKO · Professeur d’anglais</p></section>
-<section class="portal-cards"><div class="portal-card"><span class="eyebrow">ESPACE ÉLÈVE</span><h2>Bienvenue, élève !</h2><p>Connecte-toi avec ton prénom, ton nom et ton code personnel. Si tu n’as pas encore de compte, tu peux en créer un.</p><div class="portal-actions"><a class="primary wide" href="/student.html">Créer un compte / Se connecter →</a></div><p class="portal-note">Après création, le compte est enregistré automatiquement et l’élève accède à son tableau de bord.</p></div>
-<div class="portal-card portal-teacher"><span class="eyebrow">ACCÈS RÉSERVÉ</span><h2>Espace professeur</h2><p>Connecte-toi pour gérer le tournoi, les élèves, les groupes et la modération des discussions.</p><form id="teacher-login"><label>Nom du professeur<input name="teacherName" value="M. Y. Ebenezer AGBENOKO" readonly></label><label>Code professeur<input name="key" type="password" required autocomplete="current-password" placeholder="Saisis ton code personnel"></label><button class="primary wide">Se connecter à mon espace →</button><p id="teacher-error" class="warning" role="alert"></p></form><p class="portal-note">L’accès professeur est protégé. Ne partage pas ton code.</p></div></section>
-<section class="panel" style="margin-top:20px;text-align:center"><h2>Un seul espace, plusieurs outils</h2><p class="meta">Tableau de bord élève · Groupes de travail · Discussions · Défis et tournoi · Modération professeur</p></section></main><footer>ENGLISH CHALLENGE <span>✦</span> Classe de 5ème · Apprendre en s’amusant</footer>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10264d">
+<meta name="description" content="English Challenge : une plateforme pédagogique pour apprendre l’anglais, pratiquer, progresser et relever des défis avec son professeur.">
+<title>English Challenge | Bienvenue</title>
+<link rel="stylesheet" href="/style.css">
+<style>
+:root{--home-navy:#10264d;--home-blue:#2456a6;--home-gold:#ffc34d}
+body{background:#f3f6fb;color:#172642}
+.hero-bg{position:fixed;inset:0;z-index:-1;background:linear-gradient(135deg,#0c2042 0%,#173d73 58%,#f3f6fb 58.1%,#f3f6fb 100%);opacity:1}
+.home-header{width:min(1080px,calc(100% - 32px));margin:auto;padding:22px 0;display:flex;align-items:center;justify-content:space-between;gap:14px;color:#fff}
+.home-brand{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;font-weight:900;letter-spacing:1px}
+.home-mark{width:46px;height:46px;display:grid;place-items:center;border-radius:14px;background:var(--home-gold);color:var(--home-navy);font:900 28px Nunito, sans-serif}
+.home-brand small{display:block;color:#d7e3f5;font-size:9px;letter-spacing:2px;margin-top:3px}
+.home-class{font-size:12px;font-weight:800;color:#ffe1a1;letter-spacing:1px}
+.home-main{width:min(920px,calc(100% - 28px));margin:30px auto 42px}
+.home-card{background:#fff;border:1px solid #e3eaf4;border-radius:28px;box-shadow:0 24px 65px #071a3b1c;overflow:hidden}
+.teacher-hero{display:grid;grid-template-columns:260px minmax(0,1fr);align-items:center;gap:34px;padding:34px;background:linear-gradient(120deg,#fff 0%,#f5f8ff 70%,#fff8e9 100%)}
+.teacher-photo{width:240px;height:285px;padding:7px;border-radius:24px;background:linear-gradient(145deg,var(--home-gold),var(--home-blue));box-shadow:0 15px 32px #10264d2b;margin:auto}
+.teacher-photo img{width:100%;height:100%;display:block;object-fit:cover;object-position:center 18%;border-radius:18px;background:#e8edf5}
+.teacher-info .eyebrow{margin-bottom:12px}
+.teacher-info h1{font:1000 clamp(27px,4vw,42px)/1.12 Nunito,sans-serif;color:var(--home-navy);margin:8px 0 12px;letter-spacing:-.7px}
+.teacher-role{font-weight:900;color:#31558a;font-size:16px;margin:0 0 12px}
+.teacher-desc{font-size:15px;line-height:1.8;color:#5d6c83;margin:0;max-width:520px}
+.home-divider{height:1px;background:#e8edf5;margin:0 34px}
+.platform-intro{text-align:center;padding:28px 30px 24px}
+.platform-intro h2{font:900 clamp(22px,3vw,30px) Nunito,sans-serif;color:var(--home-navy);margin:0 0 9px}
+.platform-intro p{max-width:650px;margin:0 auto;color:#64748b;line-height:1.7;font-size:14px}
+.feature-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:0 30px 28px}
+.feature{padding:16px 12px;text-align:center;background:#f5f8fd;border:1px solid #e8eef7;border-radius:16px}
+.feature span{display:block;font-size:24px;margin-bottom:7px}
+.feature strong{display:block;color:#1c365e;font-size:13px}
+.feature small{display:block;color:#718096;font-size:11px;line-height:1.5;margin-top:5px}
+.student-entry{padding:25px 28px 30px;text-align:center;background:linear-gradient(120deg,#10264d,#1e4a86);color:#fff}
+.student-entry h2{font:900 23px Nunito,sans-serif;margin:0 0 7px}
+.student-entry p{color:#d8e4f5;font-size:13px;line-height:1.6;margin:0 auto 17px;max-width:520px}
+.student-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.student-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:13px 22px;border-radius:13px;text-decoration:none;font-weight:900;font-size:14px}
+.create-account{background:var(--home-gold);color:#172b4f;box-shadow:0 8px 20px #0002}
+.student-login{border:1px solid #ffffff80;color:#fff;background:#ffffff12}
+.teacher-access{max-width:920px;margin:16px auto 0;padding:0 4px}
+.teacher-access details{background:#fff;border:1px solid #e3eaf4;border-radius:14px;padding:13px 16px}
+.teacher-access summary{cursor:pointer;color:#52647d;font-size:12px;font-weight:800;list-style:none}
+.teacher-access summary::-webkit-details-marker{display:none}
+.teacher-access form{display:grid;grid-template-columns:1fr 1fr auto;align-items:end;gap:10px;padding-top:14px}
+.teacher-access label{font-size:12px;font-weight:800;color:#334563}
+.teacher-access input{padding:11px;margin-top:6px}
+.teacher-access button{padding:12px 16px;white-space:nowrap}
+.teacher-access .warning{grid-column:1/-1;margin:0;font-size:12px}
+.home-footer{text-align:center;color:#d9e4f4;font-size:11px;letter-spacing:1px;padding:0 12px 24px}
+.home-footer span{color:var(--home-gold)}
+@media(max-width:680px){
+ .hero-bg{background:linear-gradient(155deg,#0c2042 0%,#173d73 38%,#f3f6fb 38.1%,#f3f6fb 100%)}
+ .home-header{align-items:flex-start}
+ .home-class{font-size:10px;text-align:right;padding-top:8px}
+ .home-main{margin:20px auto 30px}
+ .teacher-hero{grid-template-columns:1fr;gap:18px;padding:22px 18px;text-align:center}
+ .teacher-photo{width:180px;height:220px}
+ .teacher-info .eyebrow{margin:auto}
+ .teacher-info h1{font-size:29px}
+ .teacher-desc{font-size:14px}
+ .platform-intro{padding:24px 18px 20px}
+ .feature-row{grid-template-columns:1fr;padding:0 18px 22px;gap:9px}
+ .feature{display:flex;align-items:center;gap:12px;text-align:left;padding:12px}
+ .feature span{margin:0;font-size:22px}
+ .feature small{margin-top:2px}
+ .student-entry{padding:23px 18px 25px}
+ .student-actions{display:grid}
+ .student-actions a{width:100%}
+ .teacher-access form{grid-template-columns:1fr}
+ .teacher-access .warning{grid-column:auto}
+}
+</style>
+</head>
+<body>
+<div class="hero-bg" aria-hidden="true"></div>
+<header class="home-header">
+<a class="home-brand" href="/"><span class="home-mark">E</span><span>ENGLISH <b>CHALLENGE</b><small>LEARNING IS AN ADVENTURE</small></span></a>
+<span class="home-class">CLASSE DE 5ÈME</span>
+</header>
+<main class="home-main">
+<section class="home-card">
+<div class="teacher-hero">
+<div class="teacher-photo"><img id="teacher-portrait" alt="Portrait de M. Y. Ebenezer AGBENOKO"></div>
+<div class="teacher-info">
+<span class="eyebrow">VOTRE PROFESSEUR</span>
+<h1>M. Y. Ebenezer AGBENOKO</h1>
+<p class="teacher-role">Professeur d’anglais</p>
+<p class="teacher-desc">Bienvenue sur English Challenge, un espace d’apprentissage conçu pour accompagner les élèves, développer leurs compétences en anglais et apprendre avec confiance, pratique et plaisir.</p>
+</div>
+</div>
+<div class="home-divider"></div>
+<div class="platform-intro">
+<h2>Apprendre, pratiquer et progresser</h2>
+<p>Retrouve dans un même espace les activités, les exercices, les échanges et les défis de la classe. Avance à ton rythme et relève de nouveaux challenges avec tes camarades.</p>
+</div>
+<div class="feature-row">
+<div class="feature"><span>📚</span><div><strong>Exercices et leçons</strong><small>Entraîne-toi et renforce tes connaissances.</small></div></div>
+<div class="feature"><span>💬</span><div><strong>Échanges et entraide</strong><small>Communique et travaille avec ta classe.</small></div></div>
+<div class="feature"><span>🏆</span><div><strong>Défis et challenges</strong><small>Progresse en participant aux activités.</small></div></div>
+</div>
+<section class="student-entry">
+<h2>Espace élèves</h2>
+<p>Tu es nouveau sur la plateforme ? Crée ton compte pour rejoindre la classe. Tu as déjà un compte ? Connecte-toi pour continuer.</p>
+<div class="student-actions">
+<a class="create-account" href="/student.html#register">Créer un compte élève&nbsp; →</a>
+<a class="student-login" href="/student.html#login">J’ai déjà un compte</a>
+</div>
+</section>
+</section>
+<section class="teacher-access">
+<details>
+<summary>Accès réservé au professeur</summary>
+<form id="teacher-login">
+<label>Nom du professeur<input name="teacherName" value="M. Y. Ebenezer AGBENOKO" readonly></label>
+<label>Code personnel<input name="key" type="password" required autocomplete="current-password" placeholder="Code professeur"></label>
+<button class="primary">Ouvrir mon espace →</button>
+<p id="teacher-error" class="warning" role="alert"></p>
+</form>
+</details>
+</section>
+</main>
+<footer class="home-footer">ENGLISH CHALLENGE <span>✦</span> CLASSE DE 5ÈME · APPRENDRE EN S’AMUSANT</footer>
+<script src="/teacher-portrait.js"></script>
 <script>
-document.querySelector("#teacher-login").addEventListener("submit",async e=>{e.preventDefault();const f=new FormData(e.currentTarget),msg=document.querySelector("#teacher-error");const btn=e.currentTarget.querySelector("button");btn.disabled=true;msg.textContent="Connexion…";try{const r=await fetch("/api/admin/login",{method:"POST",headers:{"content-type":"application/json"},credentials:"same-origin",body:JSON.stringify({key:f.get("key")})});const d=await r.json();if(!r.ok)throw Error(d.error||"Connexion impossible.");location.href="/admin.html"}catch(x){msg.textContent=x.message;btn.disabled=false}});
-</script></body></html>
+const portrait=document.getElementById("teacher-portrait");
+if(window.TEACHER_PORTRAIT) portrait.src=window.TEACHER_PORTRAIT;
+document.querySelector("#teacher-login").addEventListener("submit",async e=>{
+ e.preventDefault();const f=new FormData(e.currentTarget),msg=document.querySelector("#teacher-error"),btn=e.currentTarget.querySelector("button");
+ btn.disabled=true;msg.textContent="Connexion…";
+ try{const r=await fetch("/api/admin/login",{method:"POST",headers:{"content-type":"application/json"},credentials:"same-origin",body:JSON.stringify({key:f.get("key")})});const d=await r.json();if(!r.ok)throw Error(d.error||"Connexion impossible.");location.href="/admin.html"}
+ catch(x){msg.textContent=x.message;btn.disabled=false}
+});
+</script>
+</body>
+</html>
