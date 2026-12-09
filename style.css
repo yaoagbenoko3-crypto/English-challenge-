@@ -28,3 +28,13 @@
  .teacher-copy h2{margin:8px 0 10px}
  .teacher-copy p{margin:0 auto 10px;max-width:340px}
 }
+
+/* Mise en page stable et simple du portrait */
+.teacher-profile{box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;width:100%;max-width:760px;height:auto;min-height:0;margin:0 auto 24px;padding:24px 18px;overflow:visible;text-align:center}
+.teacher-profile .portrait-frame{box-sizing:border-box;position:relative;display:block;flex:none;width:180px;height:220px;min-height:220px;margin:0 auto;padding:6px;overflow:hidden;border-radius:22px}
+.teacher-profile .portrait-frame img#teacher-portrait{position:absolute;display:block;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);max-width:none;max-height:none;object-fit:cover;object-position:center 18%;border-radius:16px;filter:grayscale(100%)}
+.teacher-profile .teacher-copy{display:block;position:relative;width:100%;min-width:0;margin:0;padding:0;text-align:center}
+.teacher-profile .teacher-copy h2{margin:4px 0 10px}
+.teacher-profile .teacher-copy p{margin:0 auto 8px;line-height:1.55}
+.teacher-profile .teacher-copy small{display:block}
+@media(min-width:700px){.teacher-profile{display:grid;grid-template-columns:180px minmax(0,1fr);gap:28px;text-align:left;padding:24px 30px}.teacher-profile .portrait-frame{margin:0}.teacher-profile .teacher-copy{text-align:left}}
