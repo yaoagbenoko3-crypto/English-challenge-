@@ -1,0 +1,6 @@
+const encoder = new TextEncoder();
+function b64url(bytes){let s="";for(const b of bytes)s+=String.fromCharCode(b);return btoa(s).replace(/=/g,"").replace(/\+/g,"-").replace(/\//g,"_")}
+async function sign(value,key){const cryptoKey=await crypto.subtle.importKey("raw",encoder.encode(key),{name:"HMAC",hash:"SHA-256"},false,["sign"]);return b64url(new Uint8Array(await crypto.subtle.sign("HMAC",cryptoKey,encoder.encode(value))))}
+export async function makeTeacherCookie(key){const expires=Date.now()+8*60*60*1000;const payload=String(expires);const signature=await sign(payload,key);return "teacher_session="+payload+"."+signature+"; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age=28800"}
+export async function requireTeacher(request,env){if(!env.TEACHER_KEY)return false;const cookie=request.headers.get("Cookie")||"";const match=cookie.match(/(?:^|;\s*)teacher_session=(\d+)\.([A-Za-z0-9_-]+)/);if(!match)return false;const expires=Number(match[1]);if(!Number.isFinite(expires)||expires<Date.now())return false;return (await sign(match[1],env.TEACHER_KEY))===match[2]}
+export function unauthorized(){return Response.json({error:"Accès professeur requis."},{status:401})}
