@@ -1,0 +1,2 @@
+import {currentStudent,noStudent} from "./_student-auth.js";
+export async function onRequestGet({request,env}){const st=await currentStudent(request,env);if(!st)return noStudent();const {results}=await env.DB.prepare("SELECT id,first_name AS firstName,last_name AS lastName,last_seen_at AS lastSeenAt FROM students WHERE approved=1 AND class_name=? AND id<>? ORDER BY first_name,last_name").bind(st.className,st.id).all();const now=Date.now();return Response.json({students:results.map(x=>({...x,online:!!x.lastSeenAt&&now-x.lastSeenAt<90000}))})}
