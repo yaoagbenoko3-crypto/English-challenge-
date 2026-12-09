@@ -17,3 +17,5 @@ function render(d){
  clearInterval(clockHandle);if(s?.status==="live"&&s.startsAt){const tick=()=>{const left=Math.max(0,Math.ceil((s.startsAt+120000-Date.now())/1000));const el=document.querySelector("#admin-clock");if(el)el.textContent="Temps restant : "+left+" s"};tick();clockHandle=setInterval(tick,1000)}
 }
 async function action(name){try{const d=await api("/api/admin/session",{method:"POST",body:JSON.stringify({action:name})});if(d.startsAt)alert("Le départ est programmé : tous les élèves commenceront dans 8 secondes.");if(d.champion)alert("La grande finale est terminée. Consulte le classement pour voir le champion.");await refresh()}catch(e){alert(e.message)}}
+
+fetch("/api/admin/session",{credentials:"same-origin"}).then(r=>{if(r.ok)loadPanel()}).catch(()=>{});
