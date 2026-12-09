@@ -1,0 +1,1 @@
+const logout=document.querySelector("#teacher-logout");logout.onclick=async()=>{await fetch("/api/admin/login",{method:"DELETE",credentials:"same-origin"});location.href="/"};fetch("/api/admin/session",{credentials:"same-origin"}).then(r=>{if(!r.ok)location.href="/"}).catch(()=>location.href="/");
