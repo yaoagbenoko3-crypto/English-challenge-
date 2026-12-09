@@ -16,3 +16,15 @@
 @keyframes profileIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
 @keyframes portraitFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 @media(max-width:650px){#app{gap:18px}.teacher-profile{grid-template-columns:1fr;gap:16px;padding:20px 16px;text-align:center}.portrait-frame{width:min(72vw,230px);height:min(88vw,276px);justify-self:center}.teacher-copy{padding:0}.teacher-copy h2{margin:8px 0}.teacher-copy p{line-height:1.6}.teacher-copy .eyebrow{margin:auto}}
+
+/* Correctif image professeur : une seule image visible dans son cadre */
+.portrait-frame{position:relative;display:block;overflow:hidden;line-height:0}
+.portrait-frame img#teacher-portrait{position:absolute;inset:7px;width:calc(100% - 14px);height:calc(100% - 14px);display:block;object-fit:cover;object-position:center 20%;border-radius:18px;filter:grayscale(100%)}
+@media(max-width:650px){
+ .teacher-profile{display:flex;flex-direction:column;align-items:center;gap:18px;padding:22px 16px}
+ .portrait-frame{width:190px;height:230px;flex:0 0 230px;margin:0 auto}
+ .portrait-frame img#teacher-portrait{inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);border-radius:17px}
+ .teacher-copy{width:100%;text-align:center}
+ .teacher-copy h2{margin:8px 0 10px}
+ .teacher-copy p{margin:0 auto 10px;max-width:340px}
+}
