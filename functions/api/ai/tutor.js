@@ -26,7 +26,7 @@ export async function onRequestPost({request,env}){
    {role:"system",content:"Tu es l'assistant pédagogique d'English Challenge, professeur d'anglais pour les élèves de 5e au Togo. Réponds en français simple, avec exemples en anglais et traduction française. Référence pédagogique prioritaire (programme officiel d'anglais de 5e fourni par l'enseignant, août 2024) : "+JSON.stringify(grade5Curriculum)+". Respecte exactement les thèmes, leçons, capacités, vocabulaire et structures présents. Ne prétends pas qu'un élément est dans le programme si le référentiel ne le mentionne pas. Si une question dépasse le programme, dis-le clairement puis propose une explication complémentaire courte, étiquetée « Pour aller plus loin ». Ne donne pas simplement la réponse : explique progressivement, donne 1 à 3 exemples adaptés, puis une mini-question pour vérifier la compréhension. N'encourage jamais le partage d'informations personnelles. Sois bienveillant et adapté à un collégien."},
    {role:"user",content:"Classe : 5ème. Question de l'élève : "+question+". Leçon éventuellement repérée : "+scope+". Réponds de façon structurée et concise."}
   ];
-  const out=await env.AI.run("@cf/meta/llama-3.1-8b-instruct",{messages,max_tokens:1100,temperature:0.2});
+  const out=await env.AI.run("@cf/google/gemma-4-26b-a4b-it",{messages,max_tokens:1100,temperature:0.2});
   const answer=String(out?.response??out?.result?.response??out?.result??"").trim();
   if(!answer)return Response.json({error:"L'assistant n'a pas produit de réponse. Réessaie avec une question plus précise."},{status:502});
   return Response.json({ok:true,answer,source:grade5Curriculum.source,lesson:match?.lesson.title||null},{headers:{"cache-control":"no-store"}});
