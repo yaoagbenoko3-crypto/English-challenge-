@@ -3,7 +3,7 @@ import {requireTeacher,unauthorized} from "../_auth.js";
 const classes=["6ème","5ème","4ème","3ème","2nde","1ère","Terminale"];
 
 function extractQuestions(out) {
-  let value=out?.response??out?.result??out?.choices?.[0]?.message?.content??out;
+  let value=out?.response??out?.result?.response??out?.result?.choices?.[0]?.message?.content??out?.choices?.[0]?.message?.content??out;
   if(Array.isArray(value)) return value;
   if(value&&typeof value==="object") {
     if(Array.isArray(value.questions)) return value.questions;
@@ -37,7 +37,8 @@ export async function onRequestPost({request,env}) {
             {role:"user",content:attempt===0?prompt:prompt+" Vérifie le nombre d'éléments et ferme correctement le tableau JSON. Ne coupe pas la réponse."}
           ],
           max_tokens:4096,
-          temperature:0
+          temperature:0,
+          chat_template_kwargs:{enable_thinking:false}
         });
         questions=extractQuestions(out);
         if(!Array.isArray(questions)||questions.length!==count) throw new Error("Le modèle a renvoyé "+(questions?.length??0)+" question(s) au lieu de "+count+".");
