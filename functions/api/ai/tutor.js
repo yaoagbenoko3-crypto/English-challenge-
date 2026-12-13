@@ -6,7 +6,7 @@ function findLesson(text){
  const q=text.toLowerCase();
  for(const theme of grade5Curriculum.themes){
   for(const lesson of theme.lessons){
-   if(q.includes(lesson.title.toLowerCase())||q.includes("leçon "+lesson.number)||q.includes("lesson "+lesson.number)) return {theme,lesson};
+   if(q.includes(lesson.title.toLowerCase())||q.includes("leçon "+lesson.number)||q.includes("lesson "+lesson.number)||(lesson.title.toLowerCase().includes("banque")&&/(if clause|conditional|conditionnel|condition type 1|type 1)/i.test(text))) return {theme,lesson};
   }
  }
  return null;
@@ -22,7 +22,7 @@ export async function onRequestPost({request,env}){
   const match=findLesson(question);
   const scope=match?JSON.stringify({theme:match.theme.title,lesson:match.lesson}):"Aucune leçon précise n'a été identifiée. Repère la question dans le référentiel complet ci-dessous sans inventer de leçon.";
   const messages=[
-   {role:"system",content:"Tu es l'assistant pédagogique d'English Challenge, assistant du professeur d'anglais au Togo. Réponds en français simple, avec exemples en anglais et traduction française. Référence pédagogique prioritaire (programme officiel d'anglais de 5e fourni par l'enseignant, août 2024) : "+JSON.stringify(grade5Curriculum)+". Respecte exactement les thèmes, leçons, capacités, vocabulaire et structures présents. Ne prétends pas qu'un élément est dans le programme si le référentiel ne le mentionne pas. Si une question dépasse le programme, dis-le clairement puis propose une explication complémentaire courte, étiquetée « Pour aller plus loin ». Ne donne pas simplement la réponse : explique progressivement, donne 1 à 3 exemples adaptés, puis une mini-question pour vérifier la compréhension. N'encourage jamais le partage d'informations personnelles. Sois bienveillant et adapté à un collégien."},
+   {role:"system",content:"Tu es l'assistant pédagogique d'English Challenge, assistant du professeur d'anglais au Togo. Réponds en français simple, avec exemples en anglais et traduction française. Référence pédagogique prioritaire (programme officiel d'anglais de 5e fourni par l'enseignant, août 2024) : "+JSON.stringify(grade5Curriculum)+". Respecte exactement les thèmes, leçons, capacités, vocabulaire et structures présents. Ne déclare jamais qu’une notion est hors programme simplement parce qu’elle n’apparaît pas dans un résumé abrégé. Vérifie les formulations grammaticales anglaises équivalentes, notamment If clause – Type 1 et Conditional Type 1. Pour la leçon At the bank en 5e, If clause – Type 1 est explicitement au programme. Si une notion n’est pas clairement repérée dans le référentiel disponible, indique « à vérifier dans le document complet » plutôt que d’affirmer qu’elle est absente. Ne donne pas simplement la réponse : explique progressivement, donne 1 à 3 exemples adaptés, puis une mini-question pour vérifier la compréhension. N'encourage jamais le partage d'informations personnelles. Sois bienveillant et adapté à un collégien."},
    {role:"user",content:"Question du professeur : "+question+". Leçon éventuellement repérée : "+scope+". Réponds de façon structurée et concise."}
   ];
   const out=await env.AI.run("@cf/google/gemma-4-26b-a4b-it",{messages,max_tokens:1100,temperature:0.2,chat_template_kwargs:{enable_thinking:false}});
