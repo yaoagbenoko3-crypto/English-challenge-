@@ -31,7 +31,7 @@ export async function onRequestPost({request,env}) {
     let questions, lastError;
     for(let attempt=0;attempt<2;attempt++) {
       try {
-        const out=await env.AI.run("@cf/meta/llama-3.1-8b-instruct",{
+        const out=await env.AI.run("@cf/google/gemma-4-26b-a4b-it",{
           messages:[
             {role:"system",content:"Tu es un professeur d'anglais. Tu produis des exercices fiables. Réponds seulement avec le JSON demandé."},
             {role:"user",content:attempt===0?prompt:prompt+" Vérifie le nombre d'éléments et ferme correctement le tableau JSON. Ne coupe pas la réponse."}
