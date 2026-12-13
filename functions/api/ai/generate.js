@@ -1,4 +1,5 @@
 import {requireTeacher,unauthorized} from "../_auth.js";
+import {grade5Curriculum} from "./_curriculum.js";
 
 const classes=["6ème","5ème","4ème","3ème","2nde","1ère","Terminale"];
 
@@ -27,7 +28,8 @@ export async function onRequestPost({request,env}) {
     const className=String(d.className||"5ème");
     const count=Math.max(3,Math.min(12,Number(d.count)||10));
     if(!theme||!classes.includes(className)) return Response.json({error:"Indique un thème et une classe valide."},{status:400});
-    const prompt="Crée exactement "+count+" QCM d'anglais pour la classe "+className+" sur le thème : "+theme+". Niveau scolaire adapté. Réponds uniquement par un tableau JSON valide, sans Markdown. Format exact de chaque élément : {\"prompt\":\"question\",\"options\":[\"choix A\",\"choix B\",\"choix C\",\"choix D\"],\"answerIndex\":0,\"points\":1}. answerIndex doit être un entier entre 0 et 3.";
+    const programme=className==="5ème"?JSON.stringify(grade5Curriculum):"Aucun référentiel détaillé de cette classe n’est actuellement chargé."; 
+    const prompt="Crée exactement "+count+" QCM d’anglais pour la classe "+className+" sur le thème : "+theme+". Pour la 5ème, respecte le programme officiel fourni ci-dessous et considère les notions explicitement listées comme au programme, notamment If clause – Type 1 / Conditional Type 1 dans la leçon At the bank. Ne rejette pas une notion du programme. Si le thème ne correspond pas à une leçon du référentiel 5ème, ne prétends pas qu’il est officiel. Référentiel 5ème : "+programme+". Niveau scolaire adapté. Réponds uniquement par un tableau JSON valide, sans Markdown. Format exact de chaque élément : {\"prompt\":\"question\",\"options\":[\"choix A\",\"choix B\",\"choix C\",\"choix D\"],\"answerIndex\":0,\"points\":1}. answerIndex doit être un entier entre 0 et 3."
     let questions, lastError;
     for(let attempt=0;attempt<2;attempt++) {
       try {
