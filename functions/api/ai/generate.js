@@ -46,7 +46,8 @@ export async function onRequestPost({request,env}) {
         if(!Array.isArray(questions)||questions.length!==count) throw new Error("Le modèle a renvoyé "+(questions?.length??0)+" question(s) au lieu de "+count+".");
         for(const q of questions) {
           if(typeof q.prompt!=="string"||!q.prompt.trim()||!Array.isArray(q.options)||q.options.length!==4||q.options.some(x=>typeof x!=="string"||!x.trim())||!Number.isInteger(q.answerIndex)||q.answerIndex<0||q.answerIndex>3) throw new Error("Une question générée ne respecte pas le format attendu.");
-          q.explanation=typeof q.explanation==="string"?q.explanation.slice(0,1200):"";\n          q.points=Math.max(1,Number(q.points)||1);
+          q.explanation=typeof q.explanation==="string"?q.explanation.slice(0,1200):"";
+          q.points=Math.max(1,Number(q.points)||1);
         }
         break;
       } catch(e) { lastError=e; questions=null; }
