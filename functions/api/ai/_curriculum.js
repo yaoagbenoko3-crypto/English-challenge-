@@ -19,7 +19,7 @@ export const grade5Curriculum = {
     ]},
     {number:2,title:"La ville (The town)",lessons:[
       {number:4,title:"En ville (In town)",vocabulary:"Lieux, bâtiments, services et déplacements en ville.",grammar:"Structures de localisation et d'orientation abordées dans la leçon.",tasks:"Comprendre et utiliser des expressions relatives aux lieux et services de la ville."},
-      {number:5,title:"À la banque (At the bank)",vocabulary:"Vocabulaire et expressions liés à la banque et aux opérations bancaires.",grammar:"Structures de communication liées à une situation à la banque.",tasks:"Communiquer dans une situation simple à la banque."}
+      {number:5,title:"À la banque (At the bank)",vocabulary:"Vocabulaire et expressions liés à la banque et aux opérations bancaires.",grammar:"If clause – Type 1 pour exprimer une condition réalisable dans le futur ; structures grammaticales pour exprimer une condition (If clause – Type 1).",tasks:"Communiquer dans une situation simple à la banque."}
     ]},
     {number:3,title:"L'homme et sa santé (Man and his health)",lessons:[
       {number:6,title:"À l'hôpital (At the hospital)",vocabulary:"Vocabulaire et expressions relatifs à l'hôpital, aux soins et à la santé.",grammar:"Structures utiles pour décrire un problème de santé et demander de l'aide.",tasks:"Comprendre et utiliser des expressions simples à l'hôpital."},
