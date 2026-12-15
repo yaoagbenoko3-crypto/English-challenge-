@@ -79,3 +79,16 @@ export async function onRequestPost({request,env}){
   const correction=(qs.results||[]).map((q,i)=>({id:q.id,prompt:q.prompt,options:storedOptions(q.options_json),chosenIndex:normalized[q.id],answerIndex:q.answer_index,explanation:explanations[i]}));
   return Response.json({ok:true,score,total,percentage:total?Math.round(score/total*100):0,correction});
 }
+export async function onRequestDelete({request,env}){
+  if(!await requireTeacher(request,env))return unauthorized();
+  const url=new URL(request.url),id=String(url.searchParams.get("id")||"").trim();
+  if(!id)return Response.json({error:"Identifiant de l'exercice manquant."},{status:400});
+  try{
+    const result=await env.DB.prepare("UPDATE assignments SET status='deleted' WHERE id=? AND status!='deleted'").bind(id).run();
+    if(!result.meta?.changes)return Response.json({error:"Exercice introuvable ou déjà supprimé."},{status:404});
+    return Response.json({ok:true,message:"Exercice supprimé de l’espace des élèves. Son historique est conservé."});
+  }catch(error){
+    console.error("DELETE_ASSIGNMENT",error);
+    return Response.json({error:"Impossible de supprimer cet exercice pour le moment."},{status:500});
+  }
+}
