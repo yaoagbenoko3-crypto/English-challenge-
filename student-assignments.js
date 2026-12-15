@@ -67,14 +67,26 @@ async function openAssignment(id){
   const questions=Array.isArray(data.questions)?data.questions:[];
   if(!questions.length){holder.innerHTML='<p class="muted">Cet exercice ne contient pas de questions disponibles.</p>';return}
   const due=Number(data.assignment?.dueAt)||0;
+  if(data.assignment?.type==="writing"){
+    if(data.writing?.submitted){holder.innerHTML='<div class="q"><strong>Rédaction envoyée au professeur.</strong></div>';return}
+    holder.innerHTML='<div class="q"><h3>✍️ Writing – Rédaction</h3><h4>Sujet</h4><p>'+esc(data.assignment.subject)+'</p><h4>Consignes</h4><p style="white-space:pre-wrap">'+esc(data.assignment.instructions)+'</p><p class="muted">Écris directement ici. Le collage et le changement d’onglet sont interdits et signalés.</p><textarea id="writing-answer" rows="14" maxlength="20000" placeholder="Write your text here…"></textarea><p id="writing-count">0 / 20 000 caractères</p><p id="writing-warning" class="muted"></p><button type="button" class="primary" id="send-writing">Envoyer ma rédaction</button></div>';
+    const editor=holder.querySelector("#writing-answer"),send=holder.querySelector("#send-writing"),warning=holder.querySelector("#writing-warning"),events=[];
+    const flag=type=>{if(!events.some(x=>x.type===type))events.push({type});warning.textContent="Activité interdite signalée : "+type+". Envoi bloqué.";send.disabled=true};
+    editor.addEventListener("paste",e=>{e.preventDefault();flag("copier-coller")});
+    editor.addEventListener("drop",e=>{e.preventDefault();flag("texte déposé")});
+    document.addEventListener("visibilitychange",()=>{if(document.hidden&&editor.value.trim())flag("changement d’onglet ou sortie de page")});
+    editor.addEventListener("input",()=>{holder.querySelector("#writing-count").textContent=editor.value.length+" / 20 000 caractères"});
+    send.onclick=async()=>{if(events.length){alert("Envoi refusé : activité interdite détectée.");return}if(due&&Date.now()>=due){alert("Le délai est expiré.");return}if(editor.value.trim().length<30){alert("Rédige au moins 30 caractères.");return}send.disabled=true;try{const result=await api("/api/assignments",{method:"POST",body:JSON.stringify({action:"submit",assignmentId:id,writingText:editor.value,integrityEvents:events})});holder.innerHTML='<div class="q"><h3>Rédaction envoyée</h3><p>'+esc(result.message)+'</p></div>'}catch(e){alert(e.message);send.disabled=false}};
+    return;
+  }
   let formHtml='<form data-submit="'+esc(id)+'">';
   questions.forEach((question,index)=>{
    formHtml+='<div class="q"><strong>'+(index+1)+'. '+esc(question.prompt)+'</strong>';
    const options=Array.isArray(question.options)?question.options:[];
-   options.forEach((option,choice)=>{formHtml+='<label class="opt"><input type="radio" name="'+esc(question.id)+'" value="'+choice+'" required> '+esc(option)+'</label>'});
+   const numbered=options.every((option,i)=>String(option).trim()===String(i+1));options.forEach((option,choice)=>{const label=numbered?String(choice+1):String.fromCharCode(65+choice);formHtml+='<label class="opt"><input type="radio" name="'+esc(question.id)+'" value="'+choice+'" required> <strong>'+label+'.</strong> '+esc(option)+'</label>'});
    formHtml+='</div>';
   });
-  formHtml+='<button class="primary">Envoyer mes réponses</button><p class="muted" data-submit-note></p></form>';
+  formHtml+='<p class="muted">Consigne automatique : choisis une réponse par question, puis confirme à la fin.</p><button class="primary">Confirmer et envoyer mes réponses</button><p class="muted" data-submit-note></p></form>';
   holder.innerHTML=formHtml;
   const form=holder.querySelector("form");
   form.addEventListener("submit",async event=>{
