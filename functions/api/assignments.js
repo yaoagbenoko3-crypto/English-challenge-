@@ -82,15 +82,6 @@ export async function onRequestPost({request,env}){
     await env.DB.prepare("INSERT INTO assignment_submissions(id,assignment_id,student_id,answers_json,score,total,submitted_at) VALUES(?,?,?,?,?,?,?)").bind(crypto.randomUUID(),assignmentId,st.id,JSON.stringify({_writingText:writing,_integrityEvents:[]}),0,0,Date.now()).run();
     return Response.json({ok:true,type:"writing",message:"Ta rédaction a bien été envoyée au professeur."});
   }
-  const meta=assignmentMeta(assignment.description);
-  if(meta?.type==="writing"){
-    const writing=String(d.writingText||"").trim(),events=Array.isArray(d.integrityEvents)?d.integrityEvents.slice(0,30):[];
-    if(events.length)return Response.json({error:"Ton travail n’a pas été accepté : un événement interdit a été détecté ("+String(events[0]?.type||"activité suspecte")+"). Recommence en rédigeant directement dans l’espace prévu."},{status:409});
-    if(writing.length<30)return Response.json({error:"Ta rédaction est trop courte. Développe davantage ton sujet avant de l’envoyer."},{status:400});
-    if(writing.length>20000)return Response.json({error:"Ta rédaction dépasse la limite de 20 000 caractères."},{status:400});
-    await env.DB.prepare("INSERT INTO assignment_submissions(id,assignment_id,student_id,answers_json,score,total,submitted_at) VALUES(?,?,?,?,?,?,?)").bind(crypto.randomUUID(),assignmentId,st.id,JSON.stringify({_writingText:writing,_integrityEvents:[]}),0,0,Date.now()).run();
-    return Response.json({ok:true,type:"writing",message:"Ta rédaction a bien été envoyée au professeur."});
-  }
   const qs=await env.DB.prepare("SELECT id,prompt,answer_index,points,options_json FROM assignment_questions WHERE assignment_id=? ORDER BY position").bind(assignmentId).all();
   const answers=d.answers&&typeof d.answers==="object"?d.answers:{};
   let score=0,total=0;const normalized={};
