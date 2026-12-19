@@ -82,8 +82,8 @@ async function openAssignment(id){
   let formHtml='<form data-submit="'+esc(id)+'">';
   questions.forEach((question,index)=>{
    formHtml+='<div class="q"><strong>'+(index+1)+'. '+esc(question.prompt)+'</strong>';
-   const options=Array.isArray(question.options)?question.options:[];
-   const numbered=options.every((option,i)=>String(option).trim()===String(i+1));options.forEach((option,choice)=>{const label=numbered?String(choice+1):String.fromCharCode(65+choice);formHtml+='<label class="opt"><input type="radio" name="'+esc(question.id)+'" value="'+choice+'" required> <strong>'+label+'.</strong> '+esc(option)+'</label>'});
+   const options=(Array.isArray(question.options)?question.options:[]).slice(0,4);
+   options.forEach((option,choice)=>{const label=String(choice+1);formHtml+='<label class="opt"><input class="answer-choice" type="radio" name="'+esc(question.id)+'" value="'+choice+'" required> <strong>'+label+'.</strong> '+esc(String(option).replace(/^\d+[.)]?\s*/, ""))+'</label>'});
    formHtml+='</div>';
   });
   formHtml+='<p class="muted">Consigne automatique : choisis une réponse par question, puis confirme à la fin.</p><button class="primary">Confirmer et envoyer mes réponses</button><p class="muted" data-submit-note></p></form>';
