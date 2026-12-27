@@ -1,4 +1,5 @@
 import {hashSecret,hashToken,studentCookie} from "./_student-auth.js";
+import {isOfficialStudent} from "./_student-roster.js";
 export async function onRequestPost({request,env}) {
   try {
     const d=await request.json();
@@ -11,7 +12,7 @@ export async function onRequestPost({request,env}) {
     for(const candidate of lookup.results||[]) {
       if(candidate.secret_hash&&candidate.secret_salt&&await hashSecret(secret,candidate.secret_salt)===candidate.secret_hash){st=candidate;break;}
     }
-    if(!st) return Response.json({error:"Prénom, nom ou mot de passe incorrect. Vérifie les informations saisies."},{status:401});
+    if(!st||st.class_name!=="5ème"||!isOfficialStudent(st.first_name,st.last_name)) return Response.json({error:"Prénom, nom ou mot de passe incorrect, ou compte non autorisé pour cette classe."},{status:401});
     const token=crypto.randomUUID()+crypto.randomUUID(),now=Date.now();
     await env.DB.prepare("INSERT INTO student_sessions(id_hash,student_id,expires_at,created_at) VALUES(?,?,?,?)").bind(await hashToken(token),st.id,now+604800000,now).run();
     return new Response(JSON.stringify({ok:true}),{headers:{"content-type":"application/json","set-cookie":studentCookie(token)}});
