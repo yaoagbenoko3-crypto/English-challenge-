@@ -14,7 +14,7 @@ const officialNames=[
   "BOUBANDET KOYO Sephora Adorelle",
   "DAGBODZO Daniel Chairo Elikem",
   "DJIKOUNOU Akouvi Eyram Winnie",
-  "DZISSAT MI-TEMILET Bryan",
+  "DZISSAH MI-TEMILET Bryan",
   "DZÔBO Yaovi Royce",
   "GBOGLA Treasure Elsa Maélys",
   "GOGOVOR Komla Luchésio",
